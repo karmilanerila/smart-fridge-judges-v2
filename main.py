@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Smart Fridge Judges: writes the fridge's group-chat line."""
+"""Smart Fridge Judges: posts the 2 AM photo-evidence line to the group chat."""
 import os
 
 LINE = (
@@ -9,8 +9,9 @@ LINE = (
 
 
 def main() -> None:
-    # Gate: one UTF-8 sentence of 1-180 characters.
+    # Gate: one UTF-8 sentence of 1-180 characters, on a single line.
     assert 1 <= len(LINE) <= 180, len(LINE)
+    assert "\n" not in LINE and LINE == LINE.strip()
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
